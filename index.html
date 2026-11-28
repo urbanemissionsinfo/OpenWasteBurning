@@ -30,6 +30,8 @@ header p{margin:0;opacity:.85;font-size:17px}
 nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--ln);display:flex;overflow-x:auto}
 nav button{flex:1;min-width:150px;background:none;border:0;border-bottom:4px solid transparent;padding:14px 8px;font:600 18px Inter,sans-serif;color:var(--mu);cursor:pointer;white-space:nowrap}
 nav button.on{color:var(--g);border-color:var(--g);font-weight:600}
+nav button i{font-style:normal;display:inline-grid;place-items:center;vertical-align:middle;margin-right:6px;width:26px;height:26px;line-height:1;border-radius:50%;background:var(--ln);color:var(--tx);font-size:.95rem;font-weight:600}
+nav button.on i{background:var(--g);color:var(--bg)}
 .panel{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:16px;margin:16px 0}
 .inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px}
 .inputs label{font-size:17px;color:var(--mu);display:block}
@@ -106,7 +108,7 @@ header .hd{max-width:none;display:flex;align-items:center;justify-content:space-
 const EF={"PM2.5":8.74,PM10:9.2,SO2:.225,NOx:.21,CO:42,VOC:8.46,CO2:56,BC:.65,OC:5.27};
 const IN=[["pop","City population (million)",.5,20,.1,3.5],["pc","Waste per person (kg/day)",.2,1,.05,.5],["wet","Wet waste share (%)",10,80,1,40],["ce","Waste collection efficiency (%)",10,100,1,60],["br","Uncollected waste burnt (%)",0,100,1,30],["lb","Landfill waste burnt (%)",0,20,.5,2],["cap","Landfill capacity (tonnes/day)",100,3000,50,600],["ob","Landfill overflow burnt (%)",0,100,1,100]];
 const V={},f=(n,d=0)=>n.toLocaleString("en-IN",{maximumFractionDigits:d}),$=id=>document.getElementById(id);
-const T=["1 Waste","2 Sorting","3 Fire","4 Smoke","5 What if?","6 Method &amp; notes"];
+const T=["<i>1</i> Waste","<i>2</i> Sorting","<i>3</i> Fire","<i>4</i> Smoke","<i>5</i> What if?","<i>6</i> Method &amp; notes"];
 $("nav").innerHTML=T.map((t,i)=>`<button onclick="go(${i})">${t}</button>`).join("");
 $("inputs").innerHTML=IN.map(([k,l,a,b,s,d])=>`<div><label>${l} <b id="v_${k}"></b></label><input type="range" id="r_${k}" min="${a}" max="${b}" step="${s}" value="${d}" aria-label="${l}"></div>`).join("");
 IN.forEach(([k])=>$("r_"+k).oninput=calc);
