@@ -63,10 +63,25 @@ html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}he
 .left label b{float:none;white-space:nowrap;flex-shrink:0}
 .right{display:flex;flex-direction:column;gap:12px;min-height:0}.flowcard{flex:none;padding:6px 8px}#g_flow{max-height:52vh}.content{flex:1;min-height:0;overflow:auto;padding-right:4px}
 @media(max-width:980px){body{display:block;overflow:auto}.app{display:block;padding:8px}.left{margin-bottom:12px}.flowcard{margin-bottom:12px;overflow-x:auto}#g_flow{max-height:none;min-width:760px}.content{overflow:visible}}
-.strip{flex:none;height:215px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 16px;display:flex;align-items:center;position:relative;z-index:6}
-.strip .tab.on{display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;max-width:1500px;margin:0 auto}
-.line{font-size:22px;margin:0;line-height:1.35}.strip .kpis{margin:0}.strip .inputs{gap:6px 24px}
-.flowcard{flex:1;min-height:0;display:flex;flex-direction:column}#g_flow{flex:1 1 0;min-height:0;max-height:none;height:auto}
+.strip{flex:none;height:148px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 14px;display:flex;align-items:center;position:relative;z-index:6}
+.strip .tab.on{display:flex;flex-direction:column;justify-content:center;gap:6px;width:100%;max-width:1500px;margin:0 auto}
+.line{font-size:18px;margin:0;line-height:1.25}
+.strip .kpis{margin:0;gap:8px}
+.strip .kpi{padding:6px 10px}
+.strip .kpi small{font-size:13.5px}
+.strip .kpi strong{font-size:24px;line-height:1.15}
+.strip .inputs{gap:4px 20px}
+.strip .inputs label{font-size:14px}
+.strip .inputs b{font-size:15px}
+.strip .meth{font-size:13.5px;line-height:1.3;gap:16px}
+.strip .meth h4{font-size:15px;margin:0 0 2px}
+.strip .meth p{margin:0 0 3px}
+.strip .inputs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 16px}
+.strip .inputs label{display:flex;align-items:baseline;justify-content:space-between;gap:6px;white-space:nowrap}
+.strip .inputs b{float:none;white-space:nowrap;flex-shrink:0}
+@media(max-width:980px){.strip .inputs{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+.flowcard{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 6px}
+#g_flow{flex:1 1 0;min-height:0;max-height:none;height:auto}
 footer{flex:none;padding:6px 20px}footer .tip:hover::after,footer .tip:focus::after{top:auto;bottom:125%}
 @media(max-width:980px){.strip{height:auto}.flowcard{display:block}}
 @media(max-height:760px){.left label{font-size:15px}.left b{font-size:19px}}
