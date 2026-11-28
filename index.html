@@ -45,7 +45,7 @@ h3{margin:18px 0 6px;font-size:22px}
 .kpi.w strong{color:var(--warn)}
 .note{border-left:4px solid var(--ac);background:var(--soft);padding:12px 16px;border-radius:0 8px 8px 0;font-size:19px;margin:14px 0}
 .tip{border-bottom:1.5px dotted var(--g2);cursor:help;position:relative}
-.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:0;top:125%;width:330px;background:#164D12;color:#fff;font-size:17px;line-height:1.4;padding:10px 12px;border-radius:8px;z-index:9;font-weight:400}
+.tip:hover::after,.tip:focus::after{content:attr(data-tip);position:absolute;left:0;top:125%;width:330px;background:#164D12;color:#fff;font-size:17px;line-height:1.4;padding:10px 12px;border-radius:8px;z-index:9;font-weight:400;white-space:normal}
 .pn{display:flex;justify-content:space-between;margin-top:18px}
 .pn button{background:var(--g);color:var(--bg);border:0;border-radius:8px;padding:12px 24px;font:600 19px Inter,sans-serif;cursor:pointer}
 .pn button.s{background:none;color:var(--g);border:1px solid var(--g)}
@@ -56,43 +56,35 @@ table{width:100%;border-collapse:collapse;font-size:19px}th,td{padding:6px 8px;b
 footer{font-size:15px;color:var(--mu);padding:8px 0 30px}
 html,body{height:100%}body{display:flex;flex-direction:column;overflow:hidden}header,nav{flex:none}
 .app{flex:1;min-height:0;display:grid;grid-template-columns:380px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:14px;padding:12px 16px;width:100%;max-width:1500px;margin:0 auto}
-.left,.flowcard{margin:0}.left{overflow:visible;display:flex;flex-direction:column}.left label{font-size:18px}.left b{font-size:23px}.left .inputs{display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:8px}
-.left label{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.left label b{float:none;white-space:nowrap;flex-shrink:0}
-.left label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.left label b{float:none;white-space:nowrap;flex-shrink:0}
+.left,.flowcard{margin:0}.left{overflow:visible;display:flex;flex-direction:column}
+.left label{font-size:18px;display:flex;align-items:baseline;justify-content:space-between;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.left label b{float:none;font-size:23px;white-space:nowrap;flex-shrink:0}
+.left .inputs{display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:8px}
 .right{display:flex;flex-direction:column;gap:12px;min-height:0}.flowcard{flex:none;padding:6px 8px}#g_flow{max-height:52vh}.content{flex:1;min-height:0;overflow:auto;padding-right:4px}
 @media(max-width:980px){body{display:block;overflow:auto}.app{display:block;padding:8px}.left{margin-bottom:12px}.flowcard{margin-bottom:12px;overflow-x:auto}#g_flow{max-height:none;min-width:760px}.content{overflow:visible}}
-.strip{flex:none;height:148px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 14px;display:flex;align-items:center;position:relative;z-index:6}
+.strip{flex:none;height:148px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:8px 14px;display:flex;align-items:center;position:relative;z-index:6;overflow:visible}
 .strip .tab.on{display:flex;flex-direction:column;justify-content:center;gap:6px;width:100%;max-width:1500px;margin:0 auto}
 .line{font-size:18px;margin:0;line-height:1.25}
 .strip .kpis{margin:0;gap:8px}
 .strip .kpi{padding:6px 10px}
 .strip .kpi small{font-size:13.5px}
 .strip .kpi strong{font-size:24px;line-height:1.15}
-.strip .inputs{gap:4px 20px}
-.strip .inputs label{font-size:14px}
-.strip .inputs b{font-size:15px}
+.strip .inputs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 16px}
+.strip .inputs label{font-size:14px;display:flex;align-items:baseline;justify-content:space-between;gap:6px;white-space:nowrap}
+.strip .inputs b{font-size:15px;float:none;white-space:nowrap;flex-shrink:0}
+.strip .inputs .tip:hover::after,.strip .inputs .tip:focus::after{top:auto;bottom:135%;left:50%;transform:translateX(-50%);width:280px;max-width:90vw;white-space:normal;z-index:50}
+.strip .inputs div:first-child .tip:hover::after,.strip .inputs div:first-child .tip:focus::after{left:0;transform:none}
+.strip .inputs div:last-child .tip:hover::after,.strip .inputs div:last-child .tip:focus::after{left:auto;right:0;transform:none}
 .strip .meth{font-size:13.5px;line-height:1.3;gap:16px}
 .strip .meth h4{font-size:15px;margin:0 0 2px}
 .strip .meth p{margin:0 0 3px}
-.strip .inputs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 16px}
-.strip .inputs label{display:flex;align-items:baseline;justify-content:space-between;gap:6px;white-space:nowrap}
-.strip .inputs b{float:none;white-space:nowrap;flex-shrink:0}
-@media(max-width:980px){.strip .inputs{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
-.flowcard{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 6px}
-#g_flow{flex:1 1 0;min-height:0;max-height:none;height:auto}
+.flowcard{flex:1;min-height:0;display:flex;flex-direction:column;padding:4px 6px}#g_flow{flex:1 1 0;min-height:0;max-height:none;height:auto}
 footer{flex:none;padding:6px 20px}footer .tip:hover::after,footer .tip:focus::after{top:auto;bottom:125%}
-@media(max-width:980px){.strip{height:auto}.flowcard{display:block}}
-@media(max-height:760px){.left label{font-size:15px}.left b{font-size:19px}}
+@media(max-width:980px){.strip{height:auto}.strip .inputs{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}.flowcard{display:block}}
+@media(max-height:760px){.left label{font-size:15px}.left label b{font-size:19px}}
 header .hd{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:16px}.logo{background:#fff;border-radius:10px;padding:4px 10px;display:block;flex:none}.logo img{height:46px;width:auto;display:block}
 .meth{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;font-size:16px;line-height:1.4}.meth h4{margin:0 0 4px;color:var(--g);font-size:18px}.meth ol{margin:0;padding-left:22px}.meth p{margin:0 0 6px}
-@keyframes puff{
-  0%{transform:translate(0,0) scale(.6);opacity:0}
-  15%{opacity:var(--op,.45)}
-  85%{opacity:var(--op,.45)}
-  100%{transform:translate(var(--dx,6px),-360px) scale(2.1);opacity:0}
-}
+@keyframes puff{0%{transform:translate(0,0) scale(.6);opacity:0}15%{opacity:var(--op,.45)}85%{opacity:var(--op,.45)}100%{transform:translate(var(--dx,6px),-360px) scale(2.1);opacity:0}}
 .puff{fill:#6b4a3a;transform-box:fill-box;transform-origin:center;animation:puff var(--dur,4.5s) linear var(--del,0s) infinite}
 </style>
 </head>
